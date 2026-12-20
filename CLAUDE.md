@@ -4,16 +4,14 @@ Personal site for Tanuj Karthikeyan. Next.js 16 (App Router) / React 19 / Tailwi
 
 ## Layout
 
-- `src/app/` — routes. `page.tsx` (home), `projects/`, plus placeholder stubs at `blog/`, `writing/`, `photos/`. `/research` redirects to `/projects/hotspot`; `/contact` redirects to `/`.
-- `src/data/` — content data, separated from render.
-- `src/components/` — currently unreferenced by any route.
-- `public/` — static assets, PDFs under `public/research/` and `public/projects/`.
-- `DESIGN.md` — type scale, measure, colour floors, touch targets. Check new components against it.
+A single page: `src/app/page.tsx` (banner image from `public/banner.png`, then text and a links row). No other routes. Keep it simple.
+
+Hovering or clicking "Projects" or "Reading" in the links row slides the page to the left half and opens that panel in the right half (`src/components/SidePanels.tsx`). Moving the cursor off the panel, Close, or Esc slides it back to the middle. Projects: rows from `src/data/projectList.ts`, rendered by `src/components/ProjectList.tsx` (one line per project, dropdown for details; images in `public/projects/`). Reading: books read, want-to-read books (both as static cover images in `public/books/`, no hover or motion) and articles (a list) from `src/data/reading.ts`, laid out by `src/components/ReadingPanel.tsx`.
+
+Company and school names in the intro are plain light-underlined links (no hover previews). The email is written out as "[at]/[dot]" on purpose, so it is underlined text, not a mailto link.
 
 ## Conventions
 
-- Content lives in `src/data/*.ts`, not inline in page components.
-- External links get `target="_blank" rel="noopener noreferrer"` and a visible `↗` affordance.
 - Light theme only; dark mode is deliberately disabled in `globals.css`.
 
 ## Skill routing
