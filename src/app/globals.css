@@ -3,7 +3,7 @@
 :root {
   /* Matches hero photo backdrop ≈ RGB(252, 252, 252) */
   --background: #fcfcfc;
-  --foreground: #1e3a5f;
+  --foreground: #000000;
 
   /* Type scale — five steps, see DESIGN.md. Every size on the site is one of
      these. A sixth almost always means one of these five was the right pick. */
@@ -17,8 +17,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-figtree);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-garamond);
 
   /* Exposes the scale as text-display / text-title / text-body / text-sub /
      text-meta so components can't reach for an off-scale pixel value. */
@@ -39,36 +38,14 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #fcfcfc;
-    --foreground: #1e3a5f;
+    --foreground: #000000;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-figtree), ui-sans-serif, system-ui, -apple-system,
-    Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial,
-    "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: var(--font-garamond), Garamond, "Times New Roman", Times, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* Linear-inspired smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Lego studs effect using subtle radial gradients */
-.stud-mask {
-  background-image:
-    radial-gradient(circle at 16px 12px, rgba(255,255,255,0.7) 0, rgba(255,255,255,0.7) 4px, transparent 5px),
-    radial-gradient(circle at 56px 12px, rgba(255,255,255,0.7) 0, rgba(255,255,255,0.7) 4px, transparent 5px);
-  background-size: 72px 48px;
-}
-
-.dark .stud-mask {
-  background-image:
-    radial-gradient(circle at 16px 12px, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 4px, transparent 5px),
-    radial-gradient(circle at 56px 12px, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 4px, transparent 5px);
-}
-
