@@ -21,7 +21,30 @@ export const metadata: Metadata = {
     default: "Tanuj Karthikeyan",
     template: "%s",
   },
-  description: "Personal site of Tanuj Karthikeyan",
+  description:
+    "Tanuj Karthikeyan. Analyst at MoE Capital. Projects, reading list, and more.",
+  openGraph: {
+    type: "website",
+    siteName: "Tanuj Karthikeyan",
+    title: "Tanuj Karthikeyan",
+    description:
+      "Tanuj Karthikeyan. Analyst at MoE Capital. Projects, reading list, and more.",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "A golden sunset over Sausalito, California",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tanuj Karthikeyan",
+    description:
+      "Tanuj Karthikeyan. Analyst at MoE Capital. Projects, reading list, and more.",
+    images: ["/og.jpg"],
+  },
 };
 
 export default function RootLayout({
