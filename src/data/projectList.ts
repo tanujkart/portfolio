@@ -22,6 +22,8 @@ export type ListedProject = {
   slug: string;
   name: string;
   date: string;
+  /** One-line description shown under the name on the collapsed row. */
+  tagline: string;
   /** 2 to 3 bullets. */
   bullets: string[];
   skills: Skill[];
@@ -50,13 +52,43 @@ export type ListedProject = {
 
 export const PROJECT_LIST: ListedProject[] = [
   {
+    slug: "decipher",
+    name: "Decipher",
+    date: "dec 2026",
+    tagline: "Translation safety checker for medication and discharge instructions",
+    bullets: [
+      "Web app that translates English medication and discharge instructions into Spanish and Vietnamese, then flags risky translations for human interpreter review",
+      "Back-translates each result and compares it to the original in plain Python with no LLM judgment, catching dose, unit, frequency, drug, and duration mismatches",
+      "Logs every decision in a hash-chained audit trail; built with IBM Bob for a hackathon, on synthetic data only and not clinically validated",
+    ],
+    skills: [
+      { label: "python", category: "be" },
+      { label: "fastapi", category: "be" },
+      { label: "react", category: "fe" },
+      { label: "llm pipelines", category: "ai" },
+      { label: "healthcare safety", category: "sci" },
+    ],
+    image: {
+      src: "/projects/decipher.jpg",
+      alt: "Screenshot of the Decipher landing page: \"Doctor's orders, decoded.\"",
+    },
+    imageBg: "#f6f5f0",
+    links: [
+      { kind: "site", href: "https://decipher-ibm.vercel.app/" },
+      { kind: "video", href: "https://youtu.be/mACEgmTKiMQ" },
+      { kind: "github", href: "https://github.com/tanujkart/decipher" },
+    ],
+  },
+  {
     slug: "onbrdy",
-    name: "onbrdy",
-    date: "may 2026 to present",
+    name: "Onbrdy",
+    date: "may to dec 2026",
+    tagline: "Company brain that builds a personalized ramp plan for each new hire",
     bullets: [
       "Company brain that connects to a team's tools (GitHub, Slack, Notion, Google Workspace) and builds a personalized ramp plan for each new hire",
       "Digs through real work like code, past discussions, and incident history, so new hires get the context they need to start contributing",
       "Running with three pilot companies, after conversations with 30+ startups",
+      "Backed by the 1789 Student Venture Fund and Visible Ventures",
     ],
     skills: [
       { label: "next.js", category: "fe" },
@@ -69,16 +101,15 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
     image: {
       src: "/projects/onbrdy.jpg",
-      alt: "onbrdy logo: a black ring with a diagonal gap",
+      alt: "Screenshot of the onbrdy landing page: \"Your company brain for onboarding\"",
     },
-    imageBg: "#fefefe",
-    imageScale: 1.4,
-    links: [{ kind: "site", href: "https://onbrdy.vercel.app" }],
+    links: [{ kind: "site", href: "https://onbrdy.com" }],
   },
   {
     slug: "synced",
-    name: "synced",
-    date: "sep 2026 to present",
+    name: "Synced",
+    date: "sep to nov 2026",
+    tagline: "NFC keychain tag that gives first responders a patient's health profile",
     bullets: [
       "NFC keychain tag linked to an encrypted, patient-controlled health profile that first responders can pull up in an emergency",
       "Tag works without wifi or cell service, and the profile updates as new health information comes in",
@@ -92,14 +123,15 @@ export const PROJECT_LIST: ListedProject[] = [
     // Temporary: a video thumbnail. Replace with a prototype photo at /projects/synced.jpg.
     image: {
       src: "/projects/synced.jpg",
-      alt: "synced team in the pitch video (temporary thumbnail)",
+      alt: "Frame from the Synced pitch video: a team member on a sofa with a connected-document graphic overlaid",
     },
     links: [{ kind: "video", href: "https://youtu.be/NOHQLEZcKQA" }],
   },
   {
     slug: "reachcare",
-    name: "reachcare",
+    name: "ReachCare",
     date: "oct 2026",
+    tagline: "Picks free mobile clinic sites and texts residents in their own language",
     bullets: [
       "Scores 2,637 census tracts on health need and transportation barriers, then picks free mobile clinic sites with a greedy coverage algorithm",
       "Reruns site selection across seven need versus access weightings so planners can see which recommendations hold up",
@@ -129,8 +161,9 @@ export const PROJECT_LIST: ListedProject[] = [
   },
   {
     slug: "nemo",
-    name: "nemo",
+    name: "NEMO",
     date: "mar 2026",
+    tagline: "Small sensor submarine with a live 3D ocean dashboard",
     bullets: [
       "Small submarine carrying temperature, turbidity, and pH sensors on an ESP32, sending readings with GPS location and time",
       "Live dashboard maps readings on a 3D and 2D globe with ocean color mapping and click-to-measure",
@@ -157,8 +190,9 @@ export const PROJECT_LIST: ListedProject[] = [
   },
   {
     slug: "4-bit-adder-subtractor",
-    name: "4-bit adder/subtractor",
+    name: "4-bit Adder/Subtractor",
     date: "apr to may 2026",
+    tagline: "Physical circuit that adds and subtracts 4-bit numbers",
     bullets: [
       "Physical circuit that adds and subtracts two 4-bit numbers, switching modes with a single toggle",
       "Subtraction uses XOR gates to invert the second input plus a carry-in of 1, implementing two's complement",
@@ -184,8 +218,9 @@ export const PROJECT_LIST: ListedProject[] = [
   },
   {
     slug: "hotspot",
-    name: "hotspot",
+    name: "HOTSPOT",
     date: "jan 2025 to may 2026",
+    tagline: "Early warning for harmful algal blooms from satellite data",
     bullets: [
       "Combines MODIS Aqua satellite data with World Ocean Atlas phosphate records to flag harmful algal bloom conditions early",
       "Ensemble of logistic regression and random forest, scored with spatially blocked cross-validation and a penalty that treats a missed bloom as five times worse than a false alarm",
@@ -209,8 +244,9 @@ export const PROJECT_LIST: ListedProject[] = [
   },
   {
     slug: "tagopt",
-    name: "tagopt",
-    date: "nov 2025 to present",
+    name: "TagOpt",
+    date: "nov to dec 2025",
+    tagline: "AI hashtag optimization tool for social posts",
     bullets: [
       "AI hashtag optimization tool that reads platform algorithms and post intent to recommend high-signal tags",
       "Full-stack web app with authentication and a Postgres database, deployed on Vercel",
@@ -224,16 +260,16 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "authentication", category: "be" },
     ],
     image: {
-      src: "/projects/tagopt.svg",
-      alt: "tagopt logo: a hashtag in an indigo rounded square",
+      src: "/projects/tagopt.jpg",
+      alt: "Screenshot of the TagOpt landing page: \"Reach more people. Rewrite nothing.\"",
     },
-    imageBg: "#e9ebfa",
     links: [{ kind: "site", href: "https://tagopt.com" }],
   },
   {
     slug: "memo",
-    name: "memo",
+    name: "Memo",
     date: "aug to dec 2025",
+    tagline: "Wearable recorder that turns speech into structured notes",
     bullets: [
       "Wearable recorder built on a Raspberry Pi that captures speech and turns it into structured notes",
       "Paired with a React Native companion app",
@@ -246,16 +282,16 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "product design", category: "fe" },
     ],
     image: {
-      src: "/projects/memo.svg",
-      alt: "memo logo: a coral circle with sound-wave bars",
+      src: "/projects/memo.jpg",
+      alt: "Screenshot of the Memo app home screen running in a browser",
     },
-    imageBg: "#fff1ec",
     links: [],
   },
   {
     slug: "thinkclear",
-    name: "thinkclear",
+    name: "ThinkClear",
     date: "jul to dec 2025",
+    tagline: "Smart glasses that recognize faces for people with memory loss",
     bullets: [
       "Smart glasses on a Raspberry Pi that recognize faces and surface who someone is for people with memory loss",
       "Companion caregiver dashboard backed by a Flask API",
@@ -270,7 +306,7 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
     image: {
       src: "/projects/thinkclear.jpg",
-      alt: "thinkclear team slide from Penn M&TSI 2025 with the blue hippo logo",
+      alt: "Slide from the thinkclear video showing the smart glasses and their camera module",
     },
     links: [
       { kind: "video", href: "https://youtu.be/kr45kQ00uWc" },
@@ -279,8 +315,9 @@ export const PROJECT_LIST: ListedProject[] = [
   },
   {
     slug: "engage360",
-    name: "engage360",
+    name: "Engage360",
     date: "oct 2024 to jan 2025",
+    tagline: "Civic engagement app and 2024 Congressional App Challenge winner",
     bullets: [
       "Mobile app with daily civic quizzes, local events with RSVP, civic news, and a community feed",
       "Built with React Native and Expo",
@@ -292,10 +329,9 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "mobile development", category: "fe" },
     ],
     image: {
-      src: "/projects/engage360.svg",
-      alt: "engage360 logo: a circular arrow around a check mark",
+      src: "/projects/engage360.jpg",
+      alt: "Screenshot of the Engage360 app home screen running in a browser",
     },
-    imageBg: "#e8eefb",
     links: [
       {
         kind: "site",
@@ -306,8 +342,9 @@ export const PROJECT_LIST: ListedProject[] = [
   },
   {
     slug: "patent-11610482",
-    name: "patent 11610482",
+    name: "Patent 11610482",
     date: "granted mar 2023",
+    tagline: "Pedestrian warning light for traffic signals",
     bullets: [
       "Adds a white warning light to existing traffic signals that tells approaching drivers a pedestrian is crossing",
       "Syncs with the standard signal and walk light, staying off for normal green traffic and flashing while pedestrians cross",
@@ -317,11 +354,6 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "systems design", category: "hw" },
       { label: "intellectual property", category: "sci" },
     ],
-    image: {
-      src: "/projects/patent-11610482.jpg",
-      alt: "rendering of a traffic signal with an added white warning light beside the red, yellow and green lights",
-    },
-    imageBg: "#625e5b",
     links: [
       { kind: "doc", href: "https://patents.justia.com/patent/11610482" },
     ],
