@@ -6,7 +6,7 @@ Personal site for Tanuj Karthikeyan. Next.js 16 (App Router) / React 19 / Tailwi
 
 A single page: `src/app/page.tsx` (banner image from `public/banner.png`, then text and a links row). No other routes. Keep it simple.
 
-Hovering or clicking "Projects" or "Reading" in the links row slides the page to the left half and opens that panel in the right half (`src/components/SidePanels.tsx`). Moving the cursor off the panel, Close, or Esc slides it back to the middle. Projects: rows from `src/data/projectList.ts`, rendered by `src/components/ProjectList.tsx` (one line per project, dropdown for details; images in `public/projects/`). Reading: books read, want-to-read books (both as static cover images in `public/books/`, no hover or motion) and articles (a list) from `src/data/reading.ts`, laid out by `src/components/ReadingPanel.tsx`.
+Projects is first in the links row. Hovering or clicking "Projects" slides the page to the right half and opens the panel in the left half; "Reading" slides the page to the left half and opens its panel in the right half (`src/components/SidePanels.tsx`). Moving the cursor off the panel, Close, or Esc slides it back to the middle. Projects: rows from `src/data/projectList.ts`, rendered by `src/components/ProjectList.tsx` (one line per project, dropdown for details; images in `public/projects/`). Reading: books read, want-to-read books (both as static cover images in `public/books/`, no hover or motion) and articles (a list) from `src/data/reading.ts`, laid out by `src/components/ReadingPanel.tsx`.
 
 Company and school names in the intro are plain light-underlined links (no hover previews). The email is written out as "[at]/[dot]" on purpose, so it is underlined text, not a mailto link.
 

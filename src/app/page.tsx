@@ -96,6 +96,12 @@ export default function Home() {
           aria-label="Links"
           className="mt-12 flex w-full items-center justify-center gap-2 whitespace-nowrap text-base sm:gap-4"
         >
+          <PanelTrigger
+            id="projects"
+            label="Projects"
+            className="cursor-pointer text-[#2f55d4] underline hover:text-[#2443ad]"
+          />
+          <span aria-hidden="true">/</span>
           <a
             href="https://www.linkedin.com/in/tanujkart"
             target="_blank"
@@ -113,12 +119,6 @@ export default function Home() {
           >
             GitHub
           </a>
-          <span aria-hidden="true">/</span>
-          <PanelTrigger
-            id="projects"
-            label="Projects"
-            className="cursor-pointer text-[#2f55d4] underline hover:text-[#2443ad]"
-          />
           <span aria-hidden="true">/</span>
           <PanelTrigger
             id="reading"

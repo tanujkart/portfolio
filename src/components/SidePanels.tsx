@@ -50,6 +50,8 @@ export function SplitLayout({
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inPanel = useRef(false);
   const open = active !== null;
+  // Projects opens on the left half (page slides right); Reading on the right.
+  const left = shown === "projects";
 
   const cancelTimer = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -100,7 +102,7 @@ export function SplitLayout({
           column re-center itself in the left half, and it animates. */}
       <div
         className={`transition-[padding] duration-300 ease-out motion-reduce:transition-none ${
-          open ? "md:pr-[50vw]" : ""
+          open ? (left ? "md:pl-[50vw]" : "md:pr-[50vw]") : ""
         }`}
       >
         {children}
@@ -119,8 +121,14 @@ export function SplitLayout({
           // relatedTarget is null when the cursor leaves the browser window.
           if (e.relatedTarget) closeAfter(LEAVE_PANEL_DELAY_MS);
         }}
-        className={`fixed inset-y-0 right-0 z-20 w-full overflow-y-auto overscroll-contain border-l border-[#e6e4df] bg-[#fcfcfc] px-6 pb-8 transition-[transform,visibility] duration-300 ease-out motion-reduce:transition-none md:w-1/2 ${
-          open ? "visible translate-x-0" : "invisible translate-x-full"
+        className={`fixed inset-y-0 z-20 w-full overflow-y-auto overscroll-contain ${
+          left ? "left-0 border-r" : "right-0 border-l"
+        } border-[#e6e4df] bg-[#fcfcfc] px-6 pb-8 transition-[transform,visibility] duration-300 ease-out motion-reduce:transition-none md:w-1/2 ${
+          open
+            ? "visible translate-x-0"
+            : left
+              ? "invisible -translate-x-full"
+              : "invisible translate-x-full"
         }`}
       >
         <div className="sticky top-0 z-10 -mx-6 mb-2 flex items-center justify-between gap-4 border-b border-black/10 bg-[#fcfcfc] px-6 py-3">
