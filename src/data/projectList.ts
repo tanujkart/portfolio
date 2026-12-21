@@ -233,10 +233,20 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "usaspending api", category: "db" },
     ],
     image: {
-      src: "/projects/confluence.jpg",
+      src: "/projects/confluence-evidence.jpg",
+      width: 1100,
+      height: 619,
       alt: "Slide from the Confluence presentation: 67 grants the agencies later won, flagged in advance",
     },
     imageBg: "#ffffff",
+    extraImages: [
+      {
+        src: "/projects/confluence-demo.jpg",
+        alt: "Slide from the Confluence presentation showing a grant match checked on five criteria",
+        width: 1100,
+        height: 619,
+      },
+    ],
     links: [
       { kind: "journal", href: "/projects/confluence/Confluence_Field_Notes.pdf" },
       {
@@ -264,10 +274,20 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
     image: {
       src: "/projects/hotspot.jpg",
+      width: 1024,
+      height: 1024,
       alt: "hotspot cover illustration: a surface with red peaks above translucent grid columns",
     },
     imageBg: "#ffffff",
     imageScale: 1.05,
+    extraImages: [
+      {
+        src: "/projects/hotspot-map.jpg",
+        alt: "Map of the world split into 10 by 10 degree blocks, red for training regions and blue for testing regions, used for spatially blocked cross-validation",
+        width: 1400,
+        height: 699,
+      },
+    ],
     links: [
       { kind: "doc", href: "https://tanujk.com/research/hotspot-paper.pdf" },
     ],
@@ -319,9 +339,19 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
     image: {
       src: "/projects/nemo.jpg",
+      width: 1280,
+      height: 806,
       alt: "nemo mini submarine prototype on a table",
     },
     imageBg: "#c9b595",
+    extraImages: [
+      {
+        src: "/projects/nemo-site.jpg",
+        alt: "Screenshot of the NEMO dashboard: a 3D globe colored by ocean temperature with the float trajectory",
+        width: 1280,
+        height: 720,
+      },
+    ],
     links: [
       { kind: "site", href: "https://nemo-brown.vercel.app/" },
       { kind: "github", href: "https://github.com/tanujkart/nemo" },
@@ -348,8 +378,18 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
     image: {
       src: "/projects/thinkclear.jpg",
+      width: 640,
+      height: 360,
       alt: "Slide from the thinkclear video showing the smart glasses and their camera module",
     },
+    extraImages: [
+      {
+        src: "/projects/thinkclear-site.jpg",
+        alt: "Screenshot of the ThinkClear companion app dashboard with Familiar Faces, Memory Game, Journal and Progress",
+        width: 1100,
+        height: 928,
+      },
+    ],
     links: [
       { kind: "video", href: "https://youtu.be/kr45kQ00uWc" },
       { kind: "devpost", href: "https://devpost.com/software/thi-k-clear" },

@@ -50,9 +50,9 @@ export default function ReadingPanel({
       )}
 
       {articles.length > 0 && (
-        <section aria-label="Interesting Articles I've Read">
+        <section aria-label="Interesting Articles">
           <h2 className="mb-1 text-sub text-black/50">
-            Interesting Articles I&apos;ve Read
+            Interesting Articles
           </h2>
           <ul>
             {articles.map((a) => (
