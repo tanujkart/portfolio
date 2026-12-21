@@ -10,6 +10,8 @@ const LINK_LABEL: Record<ListLinkKind, string> = {
   video: "video",
   devpost: "devpost",
   doc: "paper",
+  journal: "work journal",
+  presentation: "presentation",
 };
 
 function Row({ project: p }: { project: ListedProject }) {

@@ -1,9 +1,16 @@
 // The cards on /projects. Adding a project to the list = adding one object here, in display
-// order (newest first). `slug` ties a card to its entry in projects.ts, which still owns the
+// order (newest first by end date; when dates overlap, the longer project goes on top). `slug` ties a card to its entry in projects.ts, which still owns the
 // /projects/[slug] page; a project flagged `hidden` there is skipped. Text is rendered
 // exactly as written below.
 
-export type ListLinkKind = "site" | "github" | "video" | "devpost" | "doc";
+export type ListLinkKind =
+  | "site"
+  | "github"
+  | "video"
+  | "devpost"
+  | "doc"
+  | "journal"
+  | "presentation";
 
 export type ListLink = { kind: ListLinkKind; href: string };
 
@@ -52,6 +59,32 @@ export type ListedProject = {
 
 export const PROJECT_LIST: ListedProject[] = [
   {
+    slug: "onbrdy",
+    name: "Onbrdy",
+    date: "may to dec 2026",
+    tagline: "Company brain that builds a personalized ramp plan for each new hire",
+    bullets: [
+      "Company brain that connects to a team's tools (GitHub, Slack, Notion, Google Workspace) and builds a personalized ramp plan for each new hire",
+      "Digs through real work like code, past discussions, and incident history, so new hires get the context they need to start contributing",
+      "Running with three pilot companies, after conversations with 30+ startups",
+      "Backed by the 1789 Student Venture Fund and Visible Ventures",
+    ],
+    skills: [
+      { label: "next.js", category: "fe" },
+      { label: "python", category: "be" },
+      { label: "fastapi", category: "be" },
+      { label: "supabase", category: "db" },
+      { label: "pgvector", category: "db" },
+      { label: "claude api", category: "ai" },
+      { label: "knowledge graph", category: "ai" },
+    ],
+    image: {
+      src: "/projects/onbrdy.jpg",
+      alt: "Screenshot of the onbrdy landing page: \"Your company brain for onboarding\"",
+    },
+    links: [{ kind: "site", href: "https://onbrdy.com" }],
+  },
+  {
     slug: "decipher",
     name: "Decipher",
     date: "dec 2026",
@@ -78,32 +111,6 @@ export const PROJECT_LIST: ListedProject[] = [
       { kind: "video", href: "https://youtu.be/mACEgmTKiMQ" },
       { kind: "github", href: "https://github.com/tanujkart/decipher" },
     ],
-  },
-  {
-    slug: "onbrdy",
-    name: "Onbrdy",
-    date: "may to dec 2026",
-    tagline: "Company brain that builds a personalized ramp plan for each new hire",
-    bullets: [
-      "Company brain that connects to a team's tools (GitHub, Slack, Notion, Google Workspace) and builds a personalized ramp plan for each new hire",
-      "Digs through real work like code, past discussions, and incident history, so new hires get the context they need to start contributing",
-      "Running with three pilot companies, after conversations with 30+ startups",
-      "Backed by the 1789 Student Venture Fund and Visible Ventures",
-    ],
-    skills: [
-      { label: "next.js", category: "fe" },
-      { label: "python", category: "be" },
-      { label: "fastapi", category: "be" },
-      { label: "supabase", category: "db" },
-      { label: "pgvector", category: "db" },
-      { label: "claude api", category: "ai" },
-      { label: "knowledge graph", category: "ai" },
-    ],
-    image: {
-      src: "/projects/onbrdy.jpg",
-      alt: "Screenshot of the onbrdy landing page: \"Your company brain for onboarding\"",
-    },
-    links: [{ kind: "site", href: "https://onbrdy.com" }],
   },
   {
     slug: "synced",
@@ -160,32 +167,62 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
   },
   {
-    slug: "nemo",
-    name: "NEMO",
-    date: "mar 2026",
-    tagline: "Small sensor submarine with a live 3D ocean dashboard",
+    slug: "confluence",
+    name: "Confluence",
+    date: "oct 2026",
+    tagline: "Finds federal grants NC state agencies can actually win, with the evidence shown",
     bullets: [
-      "Small submarine carrying temperature, turbidity, and pH sensors on an ESP32, sending readings with GPS location and time",
-      "Live dashboard maps readings on a 3D and 2D globe with ocean color mapping and click-to-measure",
-      "Built at SMathHacks 2026 as a prototype; sensor calibration is the next step",
+      "Matches each open federal grant against an agency's strategic plan, project needs and past awards, and quotes the exact eligibility rules and blockers",
+      "In a replay of 2024 and 2025, flagged 67 of the 103 grants nine NC agencies later won before the awards were made",
+      "Lets staff claim grants, get deadline alerts and a pre-filled OSBM notification draft, and tunes its ranking from their votes",
     ],
     skills: [
-      { label: "embedded systems", category: "hw" },
-      { label: "c++", category: "hw" },
-      { label: "iot", category: "hw" },
-      { label: "3d printing", category: "hw" },
-      { label: "data visualization", category: "fe" },
+      { label: "python", category: "be" },
+      { label: "streamlit", category: "fe" },
+      { label: "scikit-learn", category: "ai" },
+      { label: "tf-idf", category: "ai" },
+      { label: "azure", category: "be" },
+      { label: "grants.gov api", category: "db" },
+      { label: "usaspending api", category: "db" },
     ],
     image: {
-      src: "/projects/nemo.jpg",
-      alt: "nemo mini submarine prototype on a table",
+      src: "/projects/confluence.jpg",
+      alt: "Slide from the Confluence presentation: 67 grants the agencies later won, flagged in advance",
     },
-    imageBg: "#c9b595",
+    imageBg: "#ffffff",
     links: [
-      { kind: "site", href: "https://nemo-brown.vercel.app/" },
-      { kind: "github", href: "https://github.com/tanujkart/nemo" },
-      { kind: "video", href: "https://youtu.be/F3uLsprVWcY" },
-      { kind: "devpost", href: "https://devpost.com/software/nemo-7vrum0" },
+      { kind: "journal", href: "/projects/confluence/Confluence_Field_Notes.pdf" },
+      {
+        kind: "presentation",
+        href: "/projects/confluence/Confluence_Presentation.pdf",
+      },
+      { kind: "github", href: "https://github.com/tanujkart/confluence/" },
+    ],
+  },
+  {
+    slug: "hotspot",
+    name: "HOTSPOT",
+    date: "jan 2025 to may 2026",
+    tagline: "Early warning for harmful algal blooms from satellite data",
+    bullets: [
+      "Combines MODIS Aqua satellite data with World Ocean Atlas phosphate records to flag harmful algal bloom conditions early",
+      "Ensemble of logistic regression and random forest, scored with spatially blocked cross-validation and a penalty that treats a missed bloom as five times worse than a false alarm",
+      "Mentored by Dr. Daniel Egger at Duke; presented at the NCSSM Research Symposium",
+    ],
+    skills: [
+      { label: "python", category: "be" },
+      { label: "remote sensing", category: "sci" },
+      { label: "time-series modeling", category: "sci" },
+      { label: "machine learning", category: "ai" },
+    ],
+    image: {
+      src: "/projects/hotspot.jpg",
+      alt: "hotspot cover illustration: a surface with red peaks above translucent grid columns",
+    },
+    imageBg: "#ffffff",
+    imageScale: 1.05,
+    links: [
+      { kind: "doc", href: "https://tanujk.com/research/hotspot-paper.pdf" },
     ],
   },
   {
@@ -217,75 +254,33 @@ export const PROJECT_LIST: ListedProject[] = [
     ],
   },
   {
-    slug: "hotspot",
-    name: "HOTSPOT",
-    date: "jan 2025 to may 2026",
-    tagline: "Early warning for harmful algal blooms from satellite data",
+    slug: "nemo",
+    name: "NEMO",
+    date: "mar 2026",
+    tagline: "Small sensor submarine with a live 3D ocean dashboard",
     bullets: [
-      "Combines MODIS Aqua satellite data with World Ocean Atlas phosphate records to flag harmful algal bloom conditions early",
-      "Ensemble of logistic regression and random forest, scored with spatially blocked cross-validation and a penalty that treats a missed bloom as five times worse than a false alarm",
-      "Mentored by Dr. Daniel Egger at Duke; presented at the NCSSM Research Symposium",
-    ],
-    skills: [
-      { label: "python", category: "be" },
-      { label: "remote sensing", category: "sci" },
-      { label: "time-series modeling", category: "sci" },
-      { label: "machine learning", category: "ai" },
-    ],
-    image: {
-      src: "/projects/hotspot.jpg",
-      alt: "hotspot cover illustration: a surface with red peaks above translucent grid columns",
-    },
-    imageBg: "#ffffff",
-    imageScale: 1.05,
-    links: [
-      { kind: "doc", href: "https://tanujk.com/research/hotspot-paper.pdf" },
-    ],
-  },
-  {
-    slug: "tagopt",
-    name: "TagOpt",
-    date: "nov to dec 2025",
-    tagline: "AI hashtag optimization tool for social posts",
-    bullets: [
-      "AI hashtag optimization tool that reads platform algorithms and post intent to recommend high-signal tags",
-      "Full-stack web app with authentication and a Postgres database, deployed on Vercel",
-    ],
-    // No github link: the repo is still private.
-    skills: [
-      { label: "next.js", category: "fe" },
-      { label: "typescript", category: "fe" },
-      { label: "nlp", category: "ai" },
-      { label: "postgres", category: "db" },
-      { label: "authentication", category: "be" },
-    ],
-    image: {
-      src: "/projects/tagopt.jpg",
-      alt: "Screenshot of the TagOpt landing page: \"Reach more people. Rewrite nothing.\"",
-    },
-    links: [{ kind: "site", href: "https://tagopt.com" }],
-  },
-  {
-    slug: "memo",
-    name: "Memo",
-    date: "aug to dec 2025",
-    tagline: "Wearable recorder that turns speech into structured notes",
-    bullets: [
-      "Wearable recorder built on a Raspberry Pi that captures speech and turns it into structured notes",
-      "Paired with a React Native companion app",
-      "Funded by the NCSSM Colopy Entrepreneurship Fund",
+      "Small submarine carrying temperature, turbidity, and pH sensors on an ESP32, sending readings with GPS location and time",
+      "Live dashboard maps readings on a 3D and 2D globe with ocean color mapping and click-to-measure",
+      "Built at SMathHacks 2026 as a prototype; sensor calibration is the next step",
     ],
     skills: [
       { label: "embedded systems", category: "hw" },
-      { label: "speech-to-text", category: "ai" },
-      { label: "react native", category: "fe" },
-      { label: "product design", category: "fe" },
+      { label: "c++", category: "hw" },
+      { label: "iot", category: "hw" },
+      { label: "3d printing", category: "hw" },
+      { label: "data visualization", category: "fe" },
     ],
     image: {
-      src: "/projects/memo.jpg",
-      alt: "Screenshot of the Memo app home screen running in a browser",
+      src: "/projects/nemo.jpg",
+      alt: "nemo mini submarine prototype on a table",
     },
-    links: [],
+    imageBg: "#c9b595",
+    links: [
+      { kind: "site", href: "https://nemo-brown.vercel.app/" },
+      { kind: "github", href: "https://github.com/tanujkart/nemo" },
+      { kind: "video", href: "https://youtu.be/F3uLsprVWcY" },
+      { kind: "devpost", href: "https://devpost.com/software/nemo-7vrum0" },
+    ],
   },
   {
     slug: "thinkclear",
@@ -312,6 +307,51 @@ export const PROJECT_LIST: ListedProject[] = [
       { kind: "video", href: "https://youtu.be/kr45kQ00uWc" },
       { kind: "devpost", href: "https://devpost.com/software/thi-k-clear" },
     ],
+  },
+  {
+    slug: "memo",
+    name: "Memo",
+    date: "aug to dec 2025",
+    tagline: "Wearable recorder that turns speech into structured notes",
+    bullets: [
+      "Wearable recorder built on a Raspberry Pi that captures speech and turns it into structured notes",
+      "Paired with a React Native companion app",
+      "Funded by the NCSSM Colopy Entrepreneurship Fund",
+    ],
+    skills: [
+      { label: "embedded systems", category: "hw" },
+      { label: "speech-to-text", category: "ai" },
+      { label: "react native", category: "fe" },
+      { label: "product design", category: "fe" },
+    ],
+    image: {
+      src: "/projects/memo.jpg",
+      alt: "Screenshot of the Memo app home screen running in a browser",
+    },
+    links: [],
+  },
+  {
+    slug: "tagopt",
+    name: "TagOpt",
+    date: "nov to dec 2025",
+    tagline: "AI hashtag optimization tool for social posts",
+    bullets: [
+      "AI hashtag optimization tool that reads platform algorithms and post intent to recommend high-signal tags",
+      "Full-stack web app with authentication and a Postgres database, deployed on Vercel",
+    ],
+    // No github link: the repo is still private.
+    skills: [
+      { label: "next.js", category: "fe" },
+      { label: "typescript", category: "fe" },
+      { label: "nlp", category: "ai" },
+      { label: "postgres", category: "db" },
+      { label: "authentication", category: "be" },
+    ],
+    image: {
+      src: "/projects/tagopt.jpg",
+      alt: "Screenshot of the TagOpt landing page: \"Reach more people. Rewrite nothing.\"",
+    },
+    links: [{ kind: "site", href: "https://tagopt.com" }],
   },
   {
     slug: "engage360",
