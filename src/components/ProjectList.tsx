@@ -37,7 +37,7 @@ function Row({ project: p }: { project: ListedProject }) {
         </summary>
 
         <div className="space-y-3 pb-4 pl-5 text-sub leading-snug">
-          {p.image && (
+          {p.image && !p.extraImages && (
             <div
               className="relative aspect-video w-full max-w-xl overflow-hidden rounded-md border border-black/10"
               style={{ backgroundColor: p.imageBg ?? "#f1efe9" }}
@@ -54,6 +54,35 @@ function Row({ project: p }: { project: ListedProject }) {
                   transform: p.imageScale ? `scale(${p.imageScale})` : undefined,
                 }}
               />
+            </div>
+          )}
+
+          {p.image && p.extraImages && (
+            // One row, all the same height: each image's share of the width follows
+            // its aspect ratio.
+            <div className="flex w-full max-w-xl items-start gap-2">
+              {[p.image, ...p.extraImages].map((img) => {
+                const ratio = (img.width ?? 16) / (img.height ?? 9);
+                return (
+                  <div
+                    key={img.src}
+                    className="relative min-w-0 overflow-hidden rounded-md border border-black/10"
+                    style={{
+                      flex: `${ratio} 1 0%`,
+                      aspectRatio: String(ratio),
+                      backgroundColor: p.imageBg ?? "#f0efea",
+                    }}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(min-width: 640px) 560px, 100vw"
+                      className="object-contain"
+                    />
+                  </div>
+                );
+              })}
             </div>
           )}
 

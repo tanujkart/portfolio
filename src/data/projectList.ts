@@ -23,6 +23,9 @@ export type ListImage = {
   /** Under public/, /projects/<slug>.<ext>. */
   src: string;
   alt: string;
+  /** Pixel size. Only needed for images in a row with extraImages, so each gets its own width. */
+  width?: number;
+  height?: number;
 };
 
 export type ListedProject = {
@@ -36,6 +39,8 @@ export type ListedProject = {
   skills: Skill[];
   /** Cover image. Without one the card draws a tinted placeholder. */
   image?: ListImage;
+  /** More screenshots. With these, the cover and extras sit in one row, each as wide as its aspect ratio needs (give every image a width and height). */
+  extraImages?: ListImage[];
   /** Placeholder tint when it should differ from the most common skill colour. */
   placeholderColor?: SkillCategory;
   /** Fill colour for the bars around a "contain"-fitted image. Default #f1efe9. */
@@ -133,6 +138,48 @@ export const PROJECT_LIST: ListedProject[] = [
       alt: "Frame from the Synced pitch video: a team member on a sofa with a connected-document graphic overlaid",
     },
     links: [{ kind: "video", href: "https://youtu.be/NOHQLEZcKQA" }],
+  },
+  {
+    slug: "registar",
+    name: "RegiSTAR",
+    date: "nov 2026",
+    tagline: "Semester scheduler and 4-year planner built on real UNC Class Search and catalog data",
+    bullets: [
+      "Builds semester schedules from about 13,000 real Spring 2027 sections, with filters for earliest start time, no Fridays, open seats and credit range",
+      "Plans all four years with prerequisite checks parsed from catalog text, fall-only and spring-only offering warnings, and study abroad terms",
+      "Tracks progress toward the major, IDEAs in Action gen eds and minors, using scraped catalog requirements for the CS, biology and psychology majors and UNC's undergraduate minors",
+    ],
+    skills: [
+      { label: "javascript", category: "fe" },
+      { label: "node.js", category: "be" },
+      { label: "web scraping", category: "db" },
+      { label: "html", category: "fe" },
+      { label: "css", category: "fe" },
+    ],
+    image: {
+      src: "/projects/registar-scheduler.jpg",
+      alt: "RegiSTAR semester scheduler showing a weekly calendar of a generated Spring 2027 schedule",
+      width: 800,
+      height: 800,
+    },
+    extraImages: [
+      {
+        src: "/projects/registar-progress.jpg",
+        alt: "RegiSTAR graduation progress page with a pie chart of requirements completed, in progress and still to go",
+        width: 800,
+        height: 800,
+      },
+      {
+        src: "/projects/registar-planner.jpg",
+        alt: "RegiSTAR 4-year plan with credit totals and the Fall 2026 semester's courses",
+        width: 800,
+        height: 800,
+      },
+    ],
+    links: [
+      { kind: "site", href: "https://registar-unc.vercel.app/" },
+      { kind: "github", href: "https://github.com/tanujkart/registar" },
+    ],
   },
   {
     slug: "reachcare",
@@ -325,9 +372,25 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "product design", category: "fe" },
     ],
     image: {
-      src: "/projects/memo.jpg",
+      src: "/projects/memo-home.jpg",
+        width: 648,
+        height: 1336,
       alt: "Screenshot of the Memo app home screen running in a browser",
     },
+    extraImages: [
+      {
+        src: "/projects/memo-agents.jpg",
+        width: 648,
+        height: 1336,
+        alt: "Screenshot of the Memo app's Agents tab, where you ask questions about your memos",
+      },
+      {
+        src: "/projects/memo-usecase.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Memo use case diagram: capture a moment, save it, process it with AI, then search it later",
+      },
+    ],
     links: [],
   },
   {
@@ -369,9 +432,25 @@ export const PROJECT_LIST: ListedProject[] = [
       { label: "mobile development", category: "fe" },
     ],
     image: {
-      src: "/projects/engage360.jpg",
+      src: "/projects/engage360-home.jpg",
+        width: 648,
+        height: 1336,
       alt: "Screenshot of the Engage360 app home screen running in a browser",
     },
+    extraImages: [
+      {
+        src: "/projects/engage360-events-tab.jpg",
+        width: 648,
+        height: 1336,
+        alt: "Screenshot of the Engage360 Events tab with a voter registration drive and RSVP button",
+      },
+      {
+        src: "/projects/engage360-news-tab.jpg",
+        width: 648,
+        height: 1336,
+        alt: "Screenshot of the Engage360 News tab with civic news cards",
+      },
+    ],
     links: [
       {
         kind: "site",
