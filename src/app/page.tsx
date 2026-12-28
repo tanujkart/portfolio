@@ -65,9 +65,9 @@ export default function Home() {
                 <span aria-hidden>-</span>
                 <span>
                   Second brain tools for onboarding backed by the{" "}
-                  <a href="https://innovate.unc.edu/1789-student-venture-fund/" target="_blank" rel="noopener noreferrer" className="underline decoration-black/30 decoration-1 underline-offset-[3px] hover:decoration-black">1789 Student Venture Fund</a>{" "}
-                  and{" "}
-                  <a href="https://visibleventures.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-black/30 decoration-1 underline-offset-[3px] hover:decoration-black">Visible Ventures</a>
+                  <a href="https://innovate.unc.edu/1789-student-venture-fund/" target="_blank" rel="noopener noreferrer" className="underline decoration-black/30 decoration-1 underline-offset-[3px] hover:decoration-black">1789 Student Venture Fund</a>,{" "}
+                  <a href="https://visibleventures.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-black/30 decoration-1 underline-offset-[3px] hover:decoration-black">Visible Ventures</a>, and{" "}
+                  <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" className="underline decoration-black/30 decoration-1 underline-offset-[3px] hover:decoration-black">NVIDIA Inception Program</a>
                 </span>
               </li>
               <li className="flex gap-2">

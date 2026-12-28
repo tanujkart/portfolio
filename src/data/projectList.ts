@@ -72,7 +72,7 @@ export const PROJECT_LIST: ListedProject[] = [
       "Company brain that connects to a team's tools (GitHub, Slack, Notion, Google Workspace) and builds a personalized ramp plan for each new hire",
       "Digs through real work like code, past discussions, and incident history, so new hires get the context they need to start contributing",
       "Running with three pilot companies, after conversations with 30+ startups",
-      "Backed by the 1789 Student Venture Fund and Visible Ventures",
+      "Backed by the 1789 Student Venture Fund, Visible Ventures, and NVIDIA Inception Program",
     ],
     skills: [
       { label: "next.js", category: "fe" },
