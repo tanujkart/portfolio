@@ -1,14 +1,14 @@
 import Image from "next/image";
 import ProjectList from "@/components/ProjectList";
 import ReadingPanel from "@/components/ReadingPanel";
-import { PanelTrigger, SplitLayout } from "@/components/SidePanels";
+import { PopupLayout, PopupTrigger } from "@/components/Popups";
 import { PROJECT_LIST } from "@/data/projectList";
 import { ARTICLES, BOOKS, WANT_TO_READ } from "@/data/reading";
 
 export default function Home() {
   return (
-    <SplitLayout
-      panels={{
+    <PopupLayout
+      popups={{
         projects: {
           title: "Projects",
           content: <ProjectList projects={PROJECT_LIST} />,
@@ -96,7 +96,7 @@ export default function Home() {
           aria-label="Links"
           className="mt-12 flex w-full items-center justify-center gap-2 whitespace-nowrap text-base sm:gap-4"
         >
-          <PanelTrigger
+          <PopupTrigger
             id="projects"
             label="Projects"
             className="cursor-pointer text-[#2f55d4] underline hover:text-[#2443ad]"
@@ -120,13 +120,13 @@ export default function Home() {
             GitHub
           </a>
           <span aria-hidden="true">/</span>
-          <PanelTrigger
+          <PopupTrigger
             id="reading"
             label="Reading"
             className="cursor-pointer text-[#2f55d4] underline hover:text-[#2443ad]"
           />
         </nav>
       </main>
-    </SplitLayout>
+    </PopupLayout>
   );
 }

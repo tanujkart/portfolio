@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Article, Book } from "@/data/reading";
 
-// Contents of the "Reading" side panel: books read, books to read, articles.
+// Contents of the "Reading" pop-up: books read, books to read, articles.
 // Covers are static on purpose (no hover or motion effects).
 function Covers({ books }: { books: Book[] }) {
   return (
